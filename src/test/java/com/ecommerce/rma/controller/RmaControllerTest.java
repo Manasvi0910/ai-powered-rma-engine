@@ -146,6 +146,12 @@ class RmaControllerTest {
      * real endpoint method is called (proving the mock is actually exercised), and
      * then invokes {@code submitReturnFallback} with that same exception — exactly
      * what Resilience4j would do in production — and asserts the HTTP 503 response.
+     *
+     * <p>{@link RmaControllerCircuitBreakerTest} complements this with a full
+     * {@code @SpringBootTest} + MockMvc test that exercises the real Resilience4j
+     * AOP proxy over an actual HTTP request, for end-to-end confidence that the
+     * circuit breaker is wired correctly, not just that the fallback method itself
+     * behaves correctly in isolation.
      */
     @Test
     void testSubmitReturn_fallback_returns503ServiceUnavailable() {

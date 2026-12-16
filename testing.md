@@ -311,8 +311,11 @@ query {
 
 ### 10c. Persistent dashboard (JPA + H2)
 
-The dashboard read-model is backed by a file-based embedded H2 database
-(`./data/rma-dashboard.mv.db`) via Spring Data JPA, not an in-memory map. To verify
+The required in-memory `dashboardView` map is still the read/write path
+`DashboardService` uses day-to-day. On top of that, every event is also upserted into
+a file-based embedded H2 database (`./data/rma-dashboard.mv.db`) via Spring Data JPA,
+and the map is rehydrated from that database on startup — so dashboard state survives
+an application restart without changing the map-based behavior. To verify
 persistence:
 
 1. Submit an approved return, confirm it appears in `returnsDashboard`.

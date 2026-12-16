@@ -148,9 +148,12 @@ All three suggested extensions are implemented:
 
 1. **Status field on the dashboard** — `ReturnApprovedEvent` and `schema.graphqls` both
    carry a `status` field (`"APPROVED"` or `"PENDING"`), queryable via `returnsDashboard`.
-2. **Database persistence** — the in-memory `dashboardView` map is replaced with a
-   Spring Data JPA repository (`DashboardRepository` / `DashboardEntryEntity`) over a
-   file-based embedded H2 database, so dashboard state survives application restarts.
+2. **Database persistence** — `DashboardService` still reads and writes the required
+   in-memory `dashboardView` map, but each event is also upserted into a Spring Data
+   JPA repository (`DashboardRepository` / `DashboardEntryEntity`) over a file-based
+   embedded H2 database, and the map is rehydrated from that repository on startup —
+   so dashboard state survives application restarts without changing the required
+   map-based read/write behavior.
 3. **Human-in-the-loop for ambiguous cases** — the policy check now resolves to one of
    three outcomes (`APPROVED` / `DENIED` / `PENDING`) instead of a binary approve/deny.
    Complaints the AI can't confidently classify either way are routed to `PENDING`
