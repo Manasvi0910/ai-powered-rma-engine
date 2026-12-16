@@ -1,0 +1,11 @@
+.mvn/
+apache-maven-3.9.12/
+mvnw
+mvnw.cmd
+target/
+
+# Persistent H2 dashboard database (stand-out: Database Persistence) — local
+# runtime state, not part of the source.
+data/
+*.mv.db
+*.trace.db
